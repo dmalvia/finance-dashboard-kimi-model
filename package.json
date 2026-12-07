@@ -4,23 +4,48 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && prisma migrate deploy && npx prisma db seed && next build",
     "start": "next start",
     "lint": "eslint"
   },
+  "engines": {
+    "node": "24.x"
+  },
   "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "@react-spring/three": "^10.1.2",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "bcryptjs": "^3.0.3",
+    "framer-motion": "^15.0.1",
     "next": "16.5.0",
+    "next-auth": "^5.0.0-beta.32",
+    "openai": "^7.71.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "recharts": "^3.11.3",
+    "three": "^0.182.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "dotenv": "^18.0.10",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "prisma": "^6.19.3",
+    "puppeteer-core": "^26.0.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.ts"
+  },
+  "allowScripts": {
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "prisma@6.19.3": true
   }
 }
